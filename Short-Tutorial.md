@@ -22,7 +22,14 @@ Due to limited access to GPU resources on the ARC (Advanced Research Computing) 
 #SBATCH --gres=gpu:1
 #SBATCH --partition=gpu-v100
 
-dorado basecaller sup <INPUT>.pod5 --kit-name <KIT_INFO> --barcode-both-ends > <OUTPUT>.bam
+PLATE="Plate10"
+KIT_INFO="SQK-NBD-96"
+
+POD5_FOLDER="$HOME/POD5/$PLATE"
+BAM_FOLDER="$HOME/BAM/$PLATE"
+mkdir -p $BAM_FOLDER
+
+dorado basecaller sup $POD5_FOLDER/<INPUT>.pod5 --kit-name $KIT_INFO --barcode-both-ends > $BAM_FOLDER/<OUTPUT>.bam
 ```
 
 Verify that the number of POD5 files matches the number of corresponding BAM files by running:
@@ -44,12 +51,12 @@ ls *.bam | wc -l
 #SBATCH --time=24:00:00
 #SBATCH --partition=bigmem
 
-BAM_FOLDER="$HOME/BAM/Plate04"
+PLATE="Plate10"
+
+BAM_FOLDER="$HOME/BAM/$PLATE"
 SCRATCH=/scratch/$SLURM_JOBID
 
 samtools merge $SCRATCH/Merged.bam $BAM_FOLDER/*.bam
-
-mkdir -p $BAM_FOLDER
 
 mv $SCRATCH/Merged.bam $BAM_FOLDER/
 ```
