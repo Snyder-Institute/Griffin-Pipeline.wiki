@@ -62,3 +62,26 @@ samtools merge $SCRATCH/Merged.bam $BAM_FOLDER/*.bam
 
 mv $SCRATCH/Merged.bam $BAM_FOLDER/
 ```
+
+### Step 03. Demultiplex reads by barcode
+
+After generating the `Merged.bam` file, demultiplexing reads by barcode can be performed using Dorado. In this step, using CPU resources minimizes queue wait time, which is advantageous given the limited GPU availability on ARC. We used the following script to submit the demultiplexing job:
+
+```bash
+#! /bin/bash
+#SBATCH --job-name=Demux
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=4
+#SBATCH --mem=124GB
+#SBATCH --time=24:00:00
+#SBATCH --partition=bigmem
+
+PLATE="Plate10"
+
+BAM_FOLDER="$HOME/BAM/$PLATE"
+OUT_FOLDER="$HOME/DEMUX/$PLATE"
+mkdir -p $OUT_FOLDER
+
+dorado demux --output-dir $OUT_FOLDER --no-classify $BAM_FOLDER/Merged.bam
+```
