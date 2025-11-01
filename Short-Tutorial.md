@@ -24,3 +24,32 @@ Due to limited access to GPU resources on the ARC (Advanced Research Computing) 
 
 dorado basecaller sup <INPUT>.pod5 --kit-name <KIT_INFO> --barcode-both-ends > <OUTPUT>.bam
 ```
+
+Verify that the number of POD5 files matches the number of corresponding BAM files by running:
+
+```bash
+ls *.pod5 | wc -l
+ls *.bam | wc -l
+```
+
+### Step 02. Merge BAM files
+
+```bash
+#! /bin/bash
+#SBATCH --job-name=Merge_BAMs
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=248GB
+#SBATCH --time=24:00:00
+#SBATCH --partition=bigmem
+
+BAM_FOLDER="$HOME/BAM/Plate04"
+SCRATCH=/scratch/$SLURM_JOBID
+
+samtools merge $SCRATCH/Merged.bam $BAM_FOLDER/*.bam
+
+mkdir -p $BAM_FOLDER
+
+mv $SCRATCH/Merged.bam $BAM_FOLDER/
+```
