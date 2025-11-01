@@ -80,10 +80,10 @@ After generating the `Merged.bam` file, demultiplexing reads by barcode can be p
 PLATE="Plate10"
 
 BAM_FOLDER="$HOME/BAM/$PLATE"
-OUT_FOLDER="$HOME/DEMUX/$PLATE"
-mkdir -p $OUT_FOLDER
+DEMUX_FOLDER="$HOME/DEMUX/$PLATE"
+mkdir -p $DEMUX_FOLDER
 
-dorado demux --output-dir $OUT_FOLDER --no-classify $BAM_FOLDER/Merged.bam
+dorado demux --output-dir $DEMUX_FOLDER --no-classify $BAM_FOLDER/Merged.bam
 ```
 
 ### Step 04. Generate sequencing summary
@@ -107,4 +107,27 @@ SUMMARY_FOLDER="$HOME/Summary"
 mkdir -p $SUMMARY_FOLDER
 
 dorado summary $BAM_FOLDER/Merged.bam > $SUMMARY_FOLDER/$PLATE.tsv
+```
+
+### Step 05. Convert BAM to FASTQ
+
+Each barcode-level BAM file should be converted to a FASTQ file, which is the required input format for most downstream tools. Since each barcode is processed independently, up to 96 jobs (for 96 barcodes) can be parallelized. The following script provides an example of a single job submission:
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=BAM2FQ_96
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=2GB
+#SBATCH --time=2:00:00
+#SBATCH --partition=single
+
+PLATE="Plate10"
+
+DEMUX_FOLDER="$HOME/DEMUX/$PLATE"
+FASTQ_FOLDER="$HOME/FASTQ/$PLATE"
+mkdir -p $FASTQ_FOLDER
+
+samtools fastq -T"*" $DEMUX_FOLDER/<INPUT>.bam | gzip > $FASTQ_FOLDER/<OUTPUT>.fastq.gz
 ```
