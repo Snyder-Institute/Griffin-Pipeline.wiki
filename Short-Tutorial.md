@@ -6,7 +6,8 @@
 
 ***
 
-## Step 01. Basecalling with Dorado
+## SLURM scripts
+### Step 01. Basecalling with Dorado
 
 Due to limited access to GPU resources on the ARC (Advanced Research Computing) cluster at UCalgary, we configured MinKNOW to write a POD5 file every hour and submitted jobs requesting one GPU node per run. While users can feed all POD5 files together to Dorado, the queue wait time increases significantly when requesting more resources. Therefore, basecalling each POD5 file individually and subsequently merging all BAM files into a single output is more efficient. Specifically, the following script was used to perform POD5 basecalling:
 
