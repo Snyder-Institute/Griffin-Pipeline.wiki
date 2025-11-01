@@ -41,6 +41,8 @@ ls *.bam | wc -l
 
 ### Step 02. Merge BAM files
 
+Merging all BAM files can be performed in the `/scratch` directory to take advantage of local fast I/O, and the resulting merged BAM file can then be moved to the designated BAM folder:
+
 ```bash
 #! /bin/bash
 #SBATCH --job-name=Merge_BAMs
