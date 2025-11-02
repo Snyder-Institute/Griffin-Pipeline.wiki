@@ -131,3 +131,24 @@ mkdir -p $FASTQ_FOLDER
 
 samtools fastq -T"*" $DEMUX_FOLDER/<INPUT>.bam | gzip > $FASTQ_FOLDER/<OUTPUT>.fastq.gz
 ```
+
+### Step 06. Summarize read quality using NanoPlot
+
+Whereas Step 4 provides a summary of the sequencing output at the aggregate level, this section summarizes per-barcode statistics, including read length distributions, read quality, and other relevant metrics. Unclassified reads are excluded from this analysis. We used the following script:
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=NanoPlot
+#SBATCH --nodes=1
+#SBATCH --ntasks=4
+#SBATCH --cpus-per-task=1
+#SBATCH --mem=4GB
+#SBATCH --time=4:00:00
+#SBATCH --partition=single
+
+FASTQ_FOLDER="$HOME/FASTQ/$PLATE"
+STAT_FOLDER="$HOME/Stats/$PLATE"
+mkdir -p $STAT_FOLDER
+
+NanoPlot -t 4 --raw --fastq $FASTQ_FOLDER/<INPUT>.fastq.gz --no_static --tsv_stats --outdir $STAT_FOLDER/<OUTPUT>
+```
