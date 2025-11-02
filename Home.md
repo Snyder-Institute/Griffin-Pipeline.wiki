@@ -200,7 +200,7 @@ Users may then subset directories of interest and create a `.folders` file to su
 #SBATCH --partition=single
 #SBATCH --time=4:00:00
 
-PLATE="Plate14"
+PLATE="Plate10"
 
 FASTQC_FOLDER="$HOME/FASTQC/$PLATE"
 MULTIQC_FOLDER="$HOME/MULTIQC/$PLATE"
@@ -210,6 +210,12 @@ multiqc -o $MULTIQC_FOLDER/$PLATE -n $PLATE -z --file-list $FASTQC_FOLDER/$PLATE
 ```
 
 ### Note
+
+The variable $HOME should be predefined, or users may explicitly define it within each script to specify the working directory. For example, it can be exported as follows:
+
+```bash
+HOME=/bulk/your_storage/project_name/
+```
 
 We expect users to parallelize these scripts, where <INPUT> and <OUTPUT> represent either each POD5 file (generated hourly) or each barcode-specific sample. We also benchmarked approximate runtimes using 290 POD5 files under the configurations described above. These values are provided for reference only, as actual runtimes will depend on queue load and resource availability.
 
