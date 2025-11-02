@@ -217,7 +217,7 @@ The variable `$HOME` should be predefined, or users may explicitly define it wit
 HOME=/bulk/your_storage/project_name/
 ```
 
-We expect users to parallelize these scripts, where <INPUT> and <OUTPUT> represent either each POD5 file (generated hourly) or each barcode-specific sample. We also benchmarked approximate runtimes using 290 POD5 files under the configurations described above. These values are provided for reference only, as actual runtimes will depend on queue load and resource availability.
+We expect users to parallelize these scripts, where `<INPUT>` and `<OUTPUT>` represent either each POD5 file (generated hourly) or each barcode-specific sample. We also benchmarked approximate runtimes using 290 POD5 files under the configurations described above. These values are provided for reference only, as actual runtimes will depend on queue load and resource availability.
 
   * Approximate runtimes:
     * Step 01 (basecalling): 2 days
