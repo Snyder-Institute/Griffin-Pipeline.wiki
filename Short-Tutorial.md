@@ -177,3 +177,33 @@ mkdir -p $FASTQC_FOLDER/<OUTPUT>
 
 fastqc -o $FASTQC_FOLDER/<OUTPUT> --extract -f fastq $FASTQ_FOLDER/<INPUT>.fastq.gz
 ```
+
+### Step 08. Aggregate reports with MultiQC
+
+Finally, we summarized the FastQC outputs using MultiQC to enable comparative visualization of per-base quality across batches, barcodes, and/or read-length bins. For this purpose, individual `.folders` files were generated to specify sets of FastQC result directories for targeted comparison. The following bash script was used to enumerate all FastQC directories:
+```bash
+#!/bin/bash
+
+find "$HOME"/FASTQC/Plate?? -type d -name "barcode*_len_*" -exec realpath {} \; | sort > "$HOME/FASTQC/all_dirs.txt"
+cat "$HOME/FASTQC/all_dirs.txt" | grep "_fastqc" > "$HOME/FASTQC/fastqc.folders"
+rm "$HOME/FASTQC/all_dirs.txt"
+```
+
+Users may then subset directories of interest and create a `.folders` file to supply to MultiQC. The following script was used to run MultiQC:
+```bash
+#!/bin/bash
+#SBATCH --mem=12G
+#SBATCH --nodes=1
+#SBATCH --ntasks=1
+#SBATCH --cpus-per-task=1
+#SBATCH --partition=single
+#SBATCH --time=4:00:00
+
+PLATE="Plate14"
+
+FASTQC_FOLDER="$HOME/FASTQC/$PLATE"
+MULTIQC_FOLDER="$HOME/MULTIQC/$PLATE"
+mkdir -p $MULTIQC_FOLDER
+
+multiqc -o $MULTIQC_FOLDER/$PLATE -n $PLATE -z --file-list $FASTQC_FOLDER/$PLATE.folders
+```
