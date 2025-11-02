@@ -89,7 +89,7 @@ dorado demux --output-dir $DEMUX_FOLDER --no-classify $BAM_FOLDER/Merged.bam
 
 ### Step 04. Generate sequencing summary
 
-The merged sequencing output (Merged.bam) can be summarized using Dorado. For this step, requesting CPU resources is more efficient and avoids extended GPU queue wait times. We used the following script to generate the summary:
+The merged sequencing output `Merged.bam` can be summarized using Dorado. For this step, requesting CPU resources is more efficient and avoids extended GPU queue wait times. We used the following script to generate the summary:
 
 ```bash
 #! /bin/bash
