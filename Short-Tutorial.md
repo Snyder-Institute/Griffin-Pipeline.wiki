@@ -207,3 +207,15 @@ mkdir -p $MULTIQC_FOLDER
 
 multiqc -o $MULTIQC_FOLDER/$PLATE -n $PLATE -z --file-list $FASTQC_FOLDER/$PLATE.folders
 ```
+
+### Note
+
+We expect users to parallelize these scripts, where <INPUT> and <OUTPUT> represent either each POD5 file (generated hourly) or each barcode-specific sample. We also benchmarked approximate runtimes using 290 POD5 files under the configurations described above. These values are provided for reference only, as actual runtimes will depend on queue load and resource availability.
+
+  * Approximate runtimes:
+    * Step 01 (basecalling): 2 days
+    * Step 02 (merge): 5 hours 37 minutes
+    * Step 03 (demultiplexing): 1 hour 22 minutes
+    * Step 05 (BAM-to-FASTQ conversion): 1 hour 03 minutes
+    * Steps involving summary generation are completed in a comparatively short time (typically five minutes to less than one hour).
+
