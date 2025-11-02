@@ -134,7 +134,7 @@ samtools fastq -T"*" $DEMUX_FOLDER/<INPUT>.bam | gzip > $FASTQ_FOLDER/<OUTPUT>.f
 
 ### Step 06. Summarize read quality using NanoPlot
 
-Whereas Step 4 provides a summary of the sequencing output at the aggregate level, this section summarizes per-barcode statistics, including read length distributions, read quality, and other relevant metrics. Unclassified reads are excluded from this analysis. We used the following script:
+Whereas Step 04 provides a summary of the sequencing output at the aggregate level, this section summarizes per-barcode statistics, including read length distributions, read quality, and other relevant metrics. Unclassified reads are excluded from this analysis. We used the following script:
 
 ```bash
 #!/bin/bash
@@ -146,9 +146,34 @@ Whereas Step 4 provides a summary of the sequencing output at the aggregate leve
 #SBATCH --time=4:00:00
 #SBATCH --partition=single
 
+PLATE="Plate10"
+
 FASTQ_FOLDER="$HOME/FASTQ/$PLATE"
 STAT_FOLDER="$HOME/Stats/$PLATE"
 mkdir -p $STAT_FOLDER
 
 NanoPlot -t 4 --raw --fastq $FASTQ_FOLDER/<INPUT>.fastq.gz --no_static --tsv_stats --outdir $STAT_FOLDER/<OUTPUT>
+```
+
+### Step 07. Evaluate per-base quality using FastQC
+
+We used FastQC to assess per-base quality for each barcode-level FASTQ file. Because read-length distributions vary substantially across barcodes, it is more informative to generate FastQC results stratified by read length. Therefore, each FASTQ file was partitioned into five read-length bins: (1) 0–99 bp, (2) 100–999 bp, (3) 1000–9999 bp, (4) 10000–99999 bp, and (5) >100000 bp. This binning enables more accurate visualization of quality trends across read-length ranges. The following script was used to run FastQC:
+
+```bash
+#!/bin/bash
+#SBATCH --job-name=FastQC
+#SBATCH --mem=12G
+#SBATCH --nodes=1
+#SBATCH --ntasks=4
+#SBATCH --cpus-per-task=1
+#SBATCH --partition=single
+#SBATCH --time=12:00:00
+
+PLATE="Plate10"
+
+FASTQ_FOLDER="$HOME/FASTQ/$PLATE"
+FASTQC_FOLDER="$HOME/FASTQC/$PLATE"
+mkdir -p $FASTQC_FOLDER/<OUTPUT>
+
+fastqc -o $FASTQC_FOLDER/<OUTPUT> --extract -f fastq $FASTQ_FOLDER/<INPUT>.fastq.gz
 ```
