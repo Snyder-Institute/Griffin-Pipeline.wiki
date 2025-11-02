@@ -211,7 +211,7 @@ multiqc -o $MULTIQC_FOLDER/$PLATE -n $PLATE -z --file-list $FASTQC_FOLDER/$PLATE
 
 ### Note
 
-The variable $HOME should be predefined, or users may explicitly define it within each script to specify the working directory. For example, it can be exported as follows:
+The variable `$HOME` should be predefined, or users may explicitly define it within each script to specify the working directory. For example, it can be exported as follows:
 
 ```bash
 HOME=/bulk/your_storage/project_name/
